@@ -35,15 +35,20 @@ func main() {
 
 	fmt.Printf("%+v", scene)
 
-	var input string
-	fmt.Print("\n Direction (w/a/s/d): ")
-	_, err := fmt.Scanln(&input)
-	if err != nil {
-		fmt.Println("Could not read input: ", err)
-		return
+	for {
+		var input string
+		fmt.Print("\n Direction (w/a/s/d/q): ")
+		_, err := fmt.Scanln(&input)
+		if err != nil {
+			fmt.Println("Could not read input: ", err)
+			return
+		}
+
+		if input == "q" {
+			break
+		}
+
+		scene.Player.PlayerMove(ParseMovementCommand(input))
+		fmt.Println(scene.Player.X, scene.Player.Y)
 	}
-
-	scene.Player.PlayerMove(ParseMovementCommand(input))
-
-	fmt.Println(scene.Player.X, scene.Player.Y)
 }
