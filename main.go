@@ -1,0 +1,49 @@
+package main
+
+import "fmt"
+
+func main() {
+	player := Player{
+		Name:   "Player",
+		Health: 100,
+		Damage: 20,
+		X:      0,
+		Y:      0,
+	}
+
+	enemies := []Enemy{
+		{
+			Name:   "Slime",
+			Health: 30,
+			Damage: 5,
+			X:      5,
+			Y:      0,
+		},
+		{
+			Name:   "Goblin",
+			Health: 50,
+			Damage: 10,
+			X:      8,
+			Y:      2,
+		},
+	}
+
+	scene := Scene{
+		Player:  player,
+		Enemies: enemies,
+	}
+
+	fmt.Printf("%+v", scene)
+
+	var input string
+	fmt.Print("\n Direction (w/a/s/d): ")
+	_, err := fmt.Scanln(&input)
+	if err != nil {
+		fmt.Println("Could not read input: ", err)
+		return
+	}
+
+	scene.Player.PlayerMove(ParseMovementCommand(input))
+
+	fmt.Println(scene.Player.X, scene.Player.Y)
+}
