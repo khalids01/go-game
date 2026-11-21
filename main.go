@@ -49,9 +49,11 @@ func main() {
 	fmt.Printf("%+v", scene)
 
 	for {
-		var input string
 		fmt.Print("\n Direction (w/a/s/d/q): ")
-		_, err := fmt.Scanln(&input)
+		buffer := make([]byte, 1)
+		_, err := os.Stdin.Read(buffer)
+		input := string(buffer)
+
 		if err != nil {
 			fmt.Println("Could not read input: ", err)
 			return
@@ -62,6 +64,6 @@ func main() {
 		}
 
 		scene.Player.PlayerMove(ParseMovementCommand(input))
-		fmt.Println(scene.Player.X, scene.Player.Y)
+		fmt.Printf("Position: (%g, %g) \r\n", scene.Player.X, scene.Player.Y)
 	}
 }
