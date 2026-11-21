@@ -1,8 +1,21 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"os"
+
+	"golang.org/x/term"
+)
 
 func main() {
+	fd := int(os.Stdin.Fd())
+	oldState, err := term.MakeRaw(fd)
+	if err != nil {
+		fmt.Println("Something went wrong")
+	}
+
+	defer term.Restore(fd, oldState)
+
 	player := Player{
 		Name:   "Player",
 		Health: 100,
