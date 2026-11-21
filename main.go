@@ -12,6 +12,7 @@ func main() {
 	oldState, err := term.MakeRaw(fd)
 	if err != nil {
 		fmt.Println("Something went wrong")
+		return
 	}
 
 	defer term.Restore(fd, oldState)
@@ -46,10 +47,9 @@ func main() {
 		Enemies: enemies,
 	}
 
-	fmt.Printf("%+v", scene)
+	RenderScene(&scene)
 
 	for {
-		fmt.Print("\n Direction (w/a/s/d/q): ")
 		buffer := make([]byte, 1)
 		_, err := os.Stdin.Read(buffer)
 		input := string(buffer)
@@ -64,6 +64,6 @@ func main() {
 		}
 
 		scene.Player.PlayerMove(ParseMovementCommand(input))
-		fmt.Printf("Position: (%g, %g) \r\n", scene.Player.X, scene.Player.Y)
+		RenderScene(&scene)
 	}
 }
