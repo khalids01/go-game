@@ -17,12 +17,18 @@ func main() {
 
 	defer term.Restore(fd, oldState)
 
+	const ScreenHeight = 10
+	ScreenSize := ScreenSize{
+		height: ScreenHeight,
+		width:  ScreenHeight * 5,
+	}
+
 	player := Player{
 		Name:   "Player",
 		Health: 100,
 		Damage: 20,
-		X:      0,
-		Y:      0,
+		X:      float64(ScreenSize.width / 2),
+		Y:      float64(ScreenSize.height / 2),
 	}
 
 	enemies := []Enemy{
@@ -47,7 +53,7 @@ func main() {
 		Enemies: enemies,
 	}
 
-	RenderScene(&scene)
+	RenderScene(&scene, ScreenSize)
 
 	for {
 		buffer := make([]byte, 1)
@@ -63,7 +69,7 @@ func main() {
 			break
 		}
 
-		scene.Player.PlayerMove(ParseMovementCommand(input))
-		RenderScene(&scene)
+		scene.Player.PlayerMove(ParseMovementCommand(input), ScreenSize)
+		RenderScene(&scene, ScreenSize)
 	}
 }

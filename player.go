@@ -21,15 +21,23 @@ func (p *Player) IsPlayerAlive() bool {
 	return p.Health > 0
 }
 
-func (p *Player) PlayerMove(command MovementCommand) {
+func (p *Player) PlayerMove(command MovementCommand, screenSize ScreenSize) {
 	switch command {
 	case MoveLeft:
-		p.X -= 1
+		if p.X > 1 {
+			p.X -= 1
+		}
 	case MoveRight:
-		p.X += 1
+		if p.X < float64(screenSize.width-2) {
+			p.X += 1
+		}
 	case MoveDown:
-		p.Y += 1
+		if p.Y < float64(screenSize.height-1) {
+			p.Y += 1
+		}
 	case MoveUp:
-		p.Y -= 1
+		if p.Y > 1 {
+			p.Y -= 1
+		}
 	}
 }
