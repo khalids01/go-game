@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(git:*)",
+      "Shell(cd:*)",
+      "Shell(go:*)"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}

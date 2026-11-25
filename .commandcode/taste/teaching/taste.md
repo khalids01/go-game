@@ -1,0 +1,13 @@
+- Prefers to write all code themselves: never implement features, edit files, or auto-fix mistakes; explain and give hints instead. Confidence: 0.95
+- Prefers learning on the real project code rather than throwaway demo/isolated example files. Confidence: 0.9
+- Prefers the assistant to read current files and Git diffs before giving code-specific advice. Confidence: 0.95
+- Prefers a brief task description first, then room for questions before detailed implementation instructions. Confidence: 0.9
+- Prefers one focused step at a time, with exact filenames. Confidence: 0.9
+- Prefers unfamiliar Go syntax explained through TypeScript or C comparisons (background: experienced TS/JS, basic C incl. pointers). Confidence: 0.9
+- Prefers skipping familiar basics (conditions, loops) unless there is a Go-specific distinction. Confidence: 0.85
+- Prefers for mistakes: explain why and give hints before providing corrected code. Confidence: 0.9
+- Prefers run instructions and expected behavior, then waits for the user's own attempt. Confidence: 0.9
+- Prefers concise answers: avoids large blocks of text and gives only what's needed. Confidence: 0.9
+- Prefers committing only on request; if Git writes are sandbox-blocked, request tool escalation. Confidence: 0.9
+- Prefers not to introduce game engines or implement the project for the user. Confidence: 0.85
+- When the user says a suggested fix isn't needed and gives a reason (e.g. terminal rendering), accept their judgment and stop re-suggesting it. Confidence: 0.7

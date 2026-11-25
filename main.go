@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"os"
+	"time"
 
 	"golang.org/x/term"
 )
@@ -36,14 +37,14 @@ func main() {
 			Name:   "Slime",
 			Health: 30,
 			Damage: 5,
-			X:      5,
-			Y:      0,
+			X:      8,
+			Y:      3,
 		},
 		{
 			Name:   "Goblin",
 			Health: 50,
 			Damage: 10,
-			X:      8,
+			X:      3,
 			Y:      2,
 		},
 	}
@@ -55,21 +56,33 @@ func main() {
 
 	RenderScene(&scene, ScreenSize)
 
+	ticker := time.NewTicker(100 * time.Millisecond)
+	defer ticker.Stop()
+
+	inputCh := make(chan string)
+	go func() {
+		for {
+			buffer := make([]byte, 1)
+			_, err := os.Stdin.Read(buffer)
+			if err != nil {
+				inputCh <- "q"
+				return
+			}
+			inputCh <- string(buffer)
+		}
+	}()
+
 	for {
-		buffer := make([]byte, 1)
-		_, err := os.Stdin.Read(buffer)
-		input := string(buffer)
+		select {
+		case <-ticker.C:
+			RenderScene(&scene, ScreenSize)
 
-		if err != nil {
-			fmt.Println("Could not read input: ", err)
-			return
+		case input := <-inputCh:
+			if input == "q" {
+				return
+			}
+			scene.Player.PlayerMove(ParseMovementCommand(input), ScreenSize)
+			RenderScene(&scene, ScreenSize)
 		}
-
-		if input == "q" {
-			break
-		}
-
-		scene.Player.PlayerMove(ParseMovementCommand(input), ScreenSize)
-		RenderScene(&scene, ScreenSize)
 	}
 }

@@ -8,3 +8,12 @@ type Enemy struct {
 	X      float64
 	Y      float64
 }
+
+func EnemyAt(scene *Scene, x, y int) bool {
+	for _, enemy := range scene.Enemies {
+		if int(enemy.X) == x && int(enemy.Y) == y {
+			return true
+		}
+	}
+	return false
+}
